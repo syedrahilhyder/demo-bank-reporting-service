@@ -1,0 +1,16 @@
+server:
+  port: 8086
+
+spring:
+  data:
+    mongodb:
+      uri: mongodb://localhost:27017/demo-reporting
+
+  kafka:
+    bootstrap-servers: localhost:9092
+    consumer:
+      group-id: demo-bank-reporting
+      auto-offset-reset: earliest
+      value-deserializer: org.springframework.kafka.support.serializer.JsonDeserializer
+      properties:
+        spring.json.trusted.packages: "*"
